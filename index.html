@@ -13,8 +13,8 @@
         }
         .pixel-grid {
             display: grid;
-            grid-template-columns: repeat(15, 1fr);
-            grid-template-rows: repeat(15, 1fr);
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
             border: 2px solid #374151; /* gray-700 */
             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
             background-image:
@@ -114,7 +114,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const GRID_SIZE = 15;
+            const GRID_SIZE = 10;
             const grid = document.getElementById('pixel-grid');
             const paletteContainer = document.getElementById('color-palette');
             const customColorPicker = document.getElementById('custom-color-picker');
@@ -241,5 +241,6 @@
 
 </body>
 </html>
+
 
 
