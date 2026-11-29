@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐢 파이썬 터틀 스튜디오 · 중학생 파이썬 캠프</title>
+<meta name="description" content="PC에서 바로 쓰는 파이썬 · 터틀 웹 에디터. 도형 미션 → 반복 아트 → 타로카드 명함까지.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+
+<header>
+  <div class="brand">
+    <span class="logo">🐢</span>
+    <div>파이썬 터틀 스튜디오
+      <small>중학생 파이썬 캠프 · PC 버전</small>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="hbtn" style="cursor:default;background:#f7f9fd">⌨️ Ctrl + Enter 로 실행</span>
+    <button class="hbtn" id="btn-cheat">📖 명령어 사전</button>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════ 왼쪽: 미션 · 도구 · 코드 흐름 · 색상 ══════════ -->
+  <section class="panel left">
+    <div class="mission">
+      <div class="mission-top">
+        <b>🎯 오늘의 미션</b>
+        <span class="count" id="clear-count">0 / 3 클리어</span>
+      </div>
+      <div class="bar" id="progress-bar"><i></i><i></i><i></i></div>
+      <div class="stages" id="mission-pills"></div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="left-scroll">
+      <div class="sec-title">도구 <span class="lbl" id="tool-label">예제</span></div>
+      <div class="tools" id="tool-list"></div>
+
+      <div class="flow">
+        <div class="flow-head"><b id="flow-title">코드 흐름</b><span id="flow-sub"></span></div>
+        <p class="flow-tip" id="flow-tip"></p>
+        <ol class="steps" id="steps"></ol>
+        <div class="flow-foot" id="flow-foot"></div>
+      </div>
+
+      <div class="hintbox" id="hintbox"></div>
+    </div>
+
+    <div class="palette">
+      <div class="palette-head"><b>🎨 색상 코드</b><span>누르면 커서에 쏙</span></div>
+      <div class="swatches" id="palette-swatches"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 가운데: 코드 에디터 ══════════ -->
+  <section class="panel">
+    <div class="editor-head">
+      <span class="filechip">📄 <span id="filechip">hello.py</span></span>
+      <div class="toolbar">
+        <button class="btn icon" id="btn-font-dec" title="글자 작게">A−</button>
+        <button class="btn icon" id="btn-font-inc" title="글자 크게">A+</button>
+        <button class="btn icon" id="btn-reset" title="처음 코드로 되돌리기">↺</button>
+        <button class="btn stop" id="btn-stop" title="멈추기">⏹ 정지</button>
+        <button class="btn run" id="btn-run" title="Ctrl+Enter">▶ 실행</button>
+      </div>
+    </div>
+
+    <div class="editor-wrap">
+      <div class="gutter" id="gutter"></div>
+      <div class="code-area">
+        <pre id="hl" aria-hidden="true"><code id="hl-code"></code></pre>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+      </div>
+    </div>
+
+    <div class="editor-foot">
+      <span><span class="kbd">Tab</span> 들여쓰기</span>
+      <span><span class="kbd">Enter</span> 자동 들여쓰기</span>
+      <span id="blank-count" class="blank-warn"></span>
+      <span class="right" id="cursor-pos">줄 1 · 칸 1</span>
+    </div>
+  </section>
+
+  <!-- ══════════ 오른쪽: 실행창 + 콘솔 ══════════ -->
+  <section class="panel">
+    <div class="out-head">
+      <b>🖼 실행창</b>
+      <span class="badge">터틀 화면</span>
+      <span class="spacer"></span>
+      <span style="font-size:11px;color:#8492a6;font-weight:700">760 × 560</span>
+    </div>
+
+    <div class="stage-outer">
+      <div class="stage-fit" id="stage-fit">
+        <div id="stage"></div>
+        <div class="stage-hint" id="stage-hint">코드를 채우고 <b style="color:#6c5ce7">▶ 실행</b>을 눌러 보세요!</div>
+      </div>
+    </div>
+
+    <div class="stage-tools">
+      <button class="btn" id="btn-save">🖼 PNG 저장</button>
+      <button class="btn" id="btn-clear-stage">🧽 화면 지우기</button>
+    </div>
+
+    <div class="console-head"><span class="dot3"><i></i><i></i><i></i></span> 콘솔 · print() 결과</div>
+    <div id="console"></div>
+  </section>
+</main>
+
+<div id="toast-wrap"></div>
+<div id="confetti"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b>📖 터틀 명령어 사전</b>
+      <button id="cheat-close" title="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="cheat-body"></div>
+  </div>
+</div>
+
+<script src="vendor/skulpt.min.js"></script>
+<script src="vendor/skulpt-stdlib.js"></script>
+<script src="assets/lessons.js"></script>
+<script src="assets/editor.js"></script>
+<script src="assets/runner.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
