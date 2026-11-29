@@ -343,9 +343,12 @@ body.hints .hintbox{display:block}
   .btn{height:32px;font-size:12px;padding:0 9px}
   .btn.icon{width:32px}
   .btn.run{padding:0 13px;font-size:12.5px}
-  .editor-wrap{height:calc(100dvh - 300px);min-height:280px;border-radius:0 0 14px 14px}
-  .code-area pre,.code-area textarea{font-size:13px;padding:10px 10px 60px}
-  .gutter{width:38px;font-size:13px;padding:10px 0}
+  .editor-wrap{height:calc(100dvh - 285px);min-height:280px;border-radius:0 0 14px 14px}
+  .code-area pre,.code-area textarea{
+    font-size:13px;padding:10px 10px 62px;
+    white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word
+  }
+  .gutter{display:none}
   .editor-foot{padding:6px 10px;font-size:10.5px;gap:8px}
   .editor-foot .kbd{display:none}
   .editor-foot > span:not(.right):not(#blank-count){display:none}

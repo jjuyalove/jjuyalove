@@ -7,5 +7,6 @@ iframe{display:block;width:390px;height:844px;border:0}
 .cap{margin-bottom:8px;font-weight:700;color:#8b98b3}
 </style></head>
 <body>
-<div><div class="cap">Galaxy/iPhone · 390 × 844</div><div class="frame"><iframe src="./index.html"></iframe></div></div>
+<div><div class="cap">Galaxy/iPhone · 390 × 844</div><div class="frame"><iframe id="fr" src="./index.html"></iframe>
+<script>document.getElementById("fr").src = "./index.html?t=" + Date.now();</script></div></div>
 </body></html>
