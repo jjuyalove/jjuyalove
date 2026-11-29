@@ -46,6 +46,7 @@
   const Runner = {
     ready: false,
     running: false,
+    userStopped: false,
     onStateChange: null,
 
     init() {
@@ -99,6 +100,7 @@
       if (!this.ready) { Console.error('파이썬 엔진이 아직 준비되지 않았어요.'); return { ok: false }; }
 
       this.running = true;
+      this.userStopped = false;
       this.emit();
       Console.clear();
       this.resetStage();
@@ -114,7 +116,8 @@
         );
       } catch (err) {
         result = { ok: false, err: err };
-        this.reportError(err, code);
+        if (this.userStopped) Console.line('⏹ 실행을 멈췄어요. 코드를 고쳐서 다시 실행해 보세요.', 'tip');
+        else this.reportError(err, code);
       }
       const ms = Math.round(performance.now() - started);
       this.running = false;
@@ -128,8 +131,8 @@
     },
 
     stop() {
+      this.userStopped = true;
       try { Sk.execLimit = 1; } catch (e) { }
-      Console.tip('정지했어요. 코드를 고쳐서 다시 실행해 보세요.');
     },
 
     reportError(err, code) {
