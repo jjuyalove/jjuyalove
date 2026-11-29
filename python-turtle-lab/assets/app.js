@@ -185,8 +185,8 @@
       renderFlow();
     });
     const sb = $('#solve-btn');
-    if (sb) sb.addEventListener('click', () => {
-      if (!confirm('이 예제의 정답 코드로 채울까요? (지금 쓴 코드는 사라져요)')) return;
+    if (sb) sb.addEventListener('click', async () => {
+      if (!(await askConfirm('이 예제의 정답 코드로 채울까요?\n지금 쓴 코드는 사라져요.', '정답 채우기'))) return;
       Editor.setValue(tool.solution);
       toast('정답 코드를 채웠어요. 실행해 보세요!', '');
     });
@@ -220,6 +220,29 @@
   }
 
   const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  /* 인페이지 확인창 (브라우저 기본 confirm 대신) */
+  function askConfirm(text, yesLabel) {
+    return new Promise((resolve) => {
+      const box = $('#ask');
+      $('#ask-text').textContent = text;
+      $('#ask-yes').textContent = yesLabel || '확인';
+      box.classList.add('open');
+      const done = (v) => {
+        box.classList.remove('open');
+        $('#ask-yes').removeEventListener('click', onYes);
+        $('#ask-no').removeEventListener('click', onNo);
+        box.removeEventListener('click', onBack);
+        resolve(v);
+      };
+      const onYes = () => done(true);
+      const onNo = () => done(false);
+      const onBack = (e) => { if (e.target === box) done(false); };
+      $('#ask-yes').addEventListener('click', onYes);
+      $('#ask-no').addEventListener('click', onNo);
+      box.addEventListener('click', onBack);
+    });
+  }
 
   /* ---------- 색상 팔레트 ---------- */
   function renderPalette() {
@@ -450,10 +473,10 @@
     /* 버튼들 */
     $('#btn-run').addEventListener('click', runNow);
     $('#btn-stop').addEventListener('click', () => Runner.stop());
-    $('#btn-reset').addEventListener('click', () => {
+    $('#btn-reset').addEventListener('click', async () => {
       const tool = currentTool();
       if (!tool) return;
-      if (!confirm('이 예제의 처음 코드로 되돌릴까요?')) return;
+      if (!(await askConfirm('이 예제의 처음 코드로 되돌릴까요?', '되돌리기'))) return;
       state.drafts[tool.id] = tool.code;
       Editor.setValue(tool.code);
       Console.clear();

@@ -276,6 +276,12 @@ body.hints .hintbox{display:block}
 #confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
 
+/* ask (인페이지 확인창) */
+.ask-card{max-width:420px;padding:22px 22px 18px;text-align:center}
+.ask-card p{white-space:pre-line;margin:0 0 16px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.6}
+.ask-btns{display:flex;gap:8px}
+.ask-btns .btn{flex:1;justify-content:center;height:38px;font-size:13px}
+
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(20,26,40,.45);backdrop-filter:blur(3px);display:none;place-items:center;z-index:80;padding:24px}
 .modal.open{display:grid}
