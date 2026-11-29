@@ -3,6 +3,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const STORE_KEY = 'ptl_progress_v1';
+  const DRAFT_KEY = 'ptl_drafts_v1';
 
   const state = {
     tabId: 'free',
@@ -48,6 +49,23 @@
   }
   function saveProgress() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state.progress)); } catch (e) { }
+  }
+  function saveDrafts() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state.drafts)); } catch (e) { }
+  }
+  let draftTimer = null;
+  function saveDraftsSoon() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDrafts, 400);
+  }
+  function loadDrafts() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') state.drafts = d;
+      }
+    } catch (e) { }
   }
 
   /* ---------- 도우미 ---------- */
@@ -209,6 +227,8 @@
     if (sb) sb.addEventListener('click', async () => {
       if (!(await askConfirm('이 예제의 정답 코드로 채울까요?\n지금 쓴 코드는 사라져요.', '정답 채우기'))) return;
       Editor.setValue(tool.solution);
+      state.drafts[tool.id] = tool.solution;
+      saveDraftsSoon();
       toast('정답 코드를 채웠어요. 실행해 보세요!', '');
     });
     const nb = $('#next-btn');
@@ -281,6 +301,7 @@
   function selectTab(tabId) {
     if (state.tabId === tabId) return;
     state.drafts[state.toolId] = Editor.getValue();
+    saveDraftsSoon();
     state.tabId = tabId;
     const stage = stageOf(tabId);
     const toolId = state.toolByTab[tabId] || stage.tools[0].id;
@@ -293,6 +314,7 @@
   function selectTool(toolId) {
     if (state.toolId === toolId) return;
     state.drafts[state.toolId] = Editor.getValue();
+    saveDraftsSoon();
     state.toolByTab[state.tabId] = toolId;
     state.toolId = toolId;
     loadTool(toolOf(toolId));
@@ -483,6 +505,7 @@
     $('#btn-stop').disabled = true;
 
     loadProgress();
+    loadDrafts();
     renderMission(); renderTabs(); renderTools(); renderFlow(); renderPalette();
     loadTool(currentTool());
     fitStage();
@@ -510,6 +533,7 @@
       if (!(await askConfirm('이 예제의 처음 코드로 되돌릴까요?', '되돌리기'))) return;
       state.drafts[tool.id] = tool.code;
       Editor.setValue(tool.code);
+      saveDraftsSoon();
       Console.clear();
       Runner.resetStage();
       updateStepMarks();
@@ -540,6 +564,7 @@
     /* 에디터 입력 → 임시저장 + 빈칸 표시 */
     document.getElementById('code').addEventListener('input', () => {
       if (currentTool()) state.drafts[currentTool().id] = Editor.getValue();
+      saveDraftsSoon();
     });
 
     /* 시작 안내 */
