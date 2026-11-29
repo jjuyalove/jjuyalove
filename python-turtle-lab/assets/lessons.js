@@ -287,13 +287,13 @@ colors = ["red", "orange", "gold", "limegreen", "skyblue", "violet"]
 
 for i in range(6):
     t.color(colors[i])
-    t.circle(60)
+    t.circle(90)
     t.right(60)
 `,
         steps: [
           { text: '6번 반복했나요?', cmd: 'for i in range(6):', test: 'range\\s*\\(\\s*6\\s*\\)' },
           { text: '색 목록에서 색을 꺼냈나요?', cmd: 't.color(colors[i])', test: 'colors\\s*\\[\\s*i\\s*\\]' },
-          { text: '반지름 60 원을 그렸나요?', cmd: 't.circle(60)', test: 'circle\\s*\\(\\s*60\\s*\\)' },
+          { text: '반지름 90 원을 그렸나요?', cmd: 't.circle(90)', test: 'circle\\s*\\(\\s*90\\s*\\)' },
           { text: '한 번에 60도씩 돌았나요?', cmd: 't.right(60)', test: '(?:left|right)\\s*\\(\\s*60\\s*\\)' }
         ]
       },
@@ -303,7 +303,7 @@ for i in range(6):
         name: '색깔 불꽃',
         sub: '점점 길게',
         file: '색깔불꽃.py',
-        tip: 'i는 0,1,2… 로 커져요. 그래서 i * 12 를 쓰면 선이 점점 길어져요. 색은 i % 5 로 5가지가 돌아가요.',
+        tip: 'i는 0,1,2… 로 커져요. 그래서 i * 22 를 쓰면 선이 점점 길어져요. 한 번에 30도씩 돌면 12개의 선이 부채처럼 펼쳐져요. 색은 i % 5 로 5가지가 돌아가요.',
         code:
 `import turtle
 
@@ -317,7 +317,7 @@ colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2"]
 for i in range(____):
     t.color(colors[i % ____])
     t.forward(20 + i * ____)
-    t.right(144)
+    t.right(____)
 `,
         solution:
 `import turtle
@@ -330,14 +330,14 @@ colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2"]
 
 for i in range(12):
     t.color(colors[i % 5])
-    t.forward(20 + i * 12)
-    t.right(144)
+    t.forward(20 + i * 22)
+    t.right(30)
 `,
         steps: [
           { text: '12번 반복했나요?', cmd: 'for i in range(12):', test: 'range\\s*\\(\\s*12\\s*\\)' },
           { text: '색 5가지가 돌아가게 했나요?', cmd: 't.color(colors[i % 5])', test: 'i\\s*%\\s*5' },
-          { text: '선이 점점 길어지나요? (i * 12)', cmd: 't.forward(20 + i * 12)', test: 'forward\\s*\\(\\s*20\\s*\\+\\s*i\\s*\\*\\s*12\\s*\\)' },
-          { text: '144도씩 꺾었나요?', cmd: 't.right(144)', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
+          { text: '선이 점점 길어지나요? (i * 22)', cmd: 't.forward(20 + i * 22)', test: 'forward\\s*\\(\\s*20\\s*\\+\\s*i\\s*\\*\\s*22\\s*\\)' },
+          { text: '30도씩 꺾었나요?', cmd: 't.right(30)', test: '(?:left|right)\\s*\\(\\s*30\\s*\\)' }
         ]
       },
       {
