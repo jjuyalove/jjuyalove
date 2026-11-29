@@ -354,6 +354,7 @@
       return;
     }
     /* 클리어! */
+    const alreadyCleared = isStageCleared(stage.id);
     if (stage.id === 's3') {
       state.progress.s3.done = true;
     } else {
@@ -369,6 +370,9 @@
       confetti(90);
       toast('🎉 3단계 클리어! 타로 명함 완성!', 'gold');
       $('#btn-save').classList.add('pulse');
+    } else if (alreadyCleared) {
+      Console.ok('✓ ' + tool.name + ' 완성! 다른 도구도 도전해 보세요.');
+      toast(tool.emoji + ' ' + tool.name + ' 완성!', 'green');
     } else {
       Console.ok('🎉 ' + stage.stage + '단계 미션 클리어!');
       confetti(60);
