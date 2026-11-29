@@ -18,6 +18,14 @@
 
   const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
 
+  /* 모바일에서 편집기가 숨겨져 있으면 코드 탭으로 먼저 전환 */
+  function withEditor(fn) {
+    if (isMobile() && state.mtab !== 'code') {
+      setMTab('code');
+      setTimeout(fn, 90);
+    } else fn();
+  }
+
   /* 모바일 탭 전환 */
   function setMTab(name) {
     state.mtab = name;
@@ -179,8 +187,8 @@
         '<span class="s-mark"></span></li>').join('');
       $$('.step', list).forEach((li, i) => li.addEventListener('click', () => {
         const st = tool.steps[i];
-        if (tool.sectioned && st.section) { Editor.scrollToSection(st.section); return; }
-        if (!stepOk(tool, st, Editor.getValue())) Editor.focusBlank(i);
+        if (tool.sectioned && st.section) { withEditor(() => Editor.scrollToSection(st.section)); return; }
+        if (!stepOk(tool, st, Editor.getValue())) withEditor(() => Editor.focusBlank(i));
       }));
     }
 
@@ -264,7 +272,7 @@
       '<button class="sw" title="' + c.n + '  ' + c.h + '" data-hex="' + c.h + '" style="background:' + c.h + '"></button>'
     ).join('');
     $$('.sw', box).forEach(b => b.addEventListener('click', () => {
-      Editor.insertColor(b.dataset.hex);
+      withEditor(() => Editor.insertColor(b.dataset.hex));
       toast(b.title + ' 색을 넣었어요', '');
     }));
   }
