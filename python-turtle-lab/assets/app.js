@@ -262,6 +262,10 @@
     Editor.setValue(code);
     $('#filechip').textContent = tool.file;
     state.lastEval = null;
+    /* 예제를 바꾸면 실행창도 새로 */
+    Runner.resetStage();
+    Console.clear();
+    Console.sys('📄 ' + tool.file + ' · [▶ 실행] 또는 Ctrl+Enter 로 실행');
   }
 
   function goNextStage() {

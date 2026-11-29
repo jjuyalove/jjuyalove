@@ -2,7 +2,7 @@
 (function () {
   const STAGE_W = 760;
   const STAGE_H = 560;
-  const DEFAULT_LIMIT = 15000;
+  const DEFAULT_LIMIT = 9000;
 
   const Console = {
     el: null,
@@ -102,7 +102,7 @@
       this.emit();
       Console.clear();
       this.resetStage();
-      Sk.TurtleGraphics = { target: 'stage', width: STAGE_W, height: STAGE_H };
+      Sk.TurtleGraphics = { target: 'stage', width: STAGE_W, height: STAGE_H, animate: false };
       Sk.execLimit = DEFAULT_LIMIT;
       Sk.execStart = new Date();
 
