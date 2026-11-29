@@ -6,7 +6,7 @@
 <title>🐢 파이썬 터틀 스튜디오 · 중학생 파이썬 캠프</title>
 <meta name="description" content="PC에서 바로 쓰는 파이썬 · 터틀 웹 에디터. 도형 미션 → 반복 아트 → 타로카드 명함까지.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=1795951713">
+<link rel="stylesheet" href="assets/style.css?v=1795951824">
 </head>
 <body class="">
 
@@ -24,6 +24,12 @@
 </header>
 
 <main>
+  <nav class="mtabs" id="mtabs">
+    <button class="mtab" data-mtab="tools">📚 미션·설명</button>
+    <button class="mtab" data-mtab="code">💻 코드</button>
+    <button class="mtab" data-mtab="out">🖼 실행 결과</button>
+  </nav>
+
   <!-- ══════════ 왼쪽: 미션 · 도구 · 코드 흐름 · 색상 ══════════ -->
   <section class="panel left">
     <div class="mission">
@@ -58,7 +64,7 @@
   </section>
 
   <!-- ══════════ 가운데: 코드 에디터 ══════════ -->
-  <section class="panel">
+  <section class="panel editor">
     <div class="editor-head">
       <span class="filechip">📄 <span id="filechip">hello.py</span></span>
       <div class="toolbar">
@@ -87,7 +93,7 @@
   </section>
 
   <!-- ══════════ 오른쪽: 실행창 + 콘솔 ══════════ -->
-  <section class="panel">
+  <section class="panel output">
     <div class="out-head">
       <b>🖼 실행창</b>
       <span class="badge">터틀 화면</span>
@@ -122,6 +128,8 @@
   </div>
 </div>
 
+<button class="fab" id="fab-run"><span>▶</span> 실행</button>
+
 <div id="toast-wrap"></div>
 <div id="confetti"></div>
 
@@ -137,9 +145,9 @@
 
 <script src="vendor/skulpt.min.js"></script>
 <script src="vendor/skulpt-stdlib.js"></script>
-<script src="assets/lessons.js?v=1795951713"></script>
-<script src="assets/editor.js?v=1795951713"></script>
-<script src="assets/runner.js?v=1795951713"></script>
-<script src="assets/app.js?v=1795951713"></script>
+<script src="assets/lessons.js?v=1795951824"></script>
+<script src="assets/editor.js?v=1795951824"></script>
+<script src="assets/runner.js?v=1795951824"></script>
+<script src="assets/app.js?v=1795951824"></script>
 </body>
 </html>

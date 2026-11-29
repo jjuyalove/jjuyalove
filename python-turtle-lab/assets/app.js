@@ -12,8 +12,21 @@
     progress: { s1: {}, s2: {}, s3: { done: false } },
     hints: false,
     font: 14,
-    lastEval: null
+    lastEval: null,
+    mtab: 'tools'
   };
+
+  const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+
+  /* 모바일 탭 전환 */
+  function setMTab(name) {
+    state.mtab = name;
+    document.body.classList.remove('mtab-tools', 'mtab-code', 'mtab-out');
+    document.body.classList.add('mtab-' + name);
+    document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.dataset.mtab === name));
+    if (name === 'out') setTimeout(fitStage, 40);
+  }
+  window.setMTab = setMTab;
 
   /* ---------- 저장/불러오기 ---------- */
   function loadProgress() {
@@ -277,6 +290,7 @@
     loadTool(toolOf(toolId));
     renderTools(); renderFlow();
     updateStepMarks();
+    if (isMobile()) setMTab('code');
   }
 
   function loadTool(tool) {
@@ -352,6 +366,7 @@
     $('#btn-save').classList.remove('pulse');
 
     if (!res || res.skipped) return;
+    if (isMobile()) setMTab('out');
     if (res.ok) {
       updateStepMarks();
       checkMission();
@@ -435,8 +450,8 @@
     const fit = $('#stage-fit');
     const outer = $('.stage-outer');
     if (!stage || !fit || !outer) return;
-    const avail = outer.clientWidth - 24;
-    const availH = Math.max(240, outer.clientHeight);
+    const avail = outer.clientWidth - (isMobile() ? 16 : 24);
+    if (avail < 60) return;
     const s = Math.min(avail / 760, 1);
     stage.style.transform = 'scale(' + s + ')';
     fit.style.width = (760 * s) + 'px';
@@ -463,7 +478,15 @@
     renderMission(); renderTabs(); renderTools(); renderFlow(); renderPalette();
     loadTool(currentTool());
     fitStage();
-    window.addEventListener('resize', fitStage);
+    if (isMobile()) setMTab('tools');
+    else document.body.classList.remove('mtab-tools', 'mtab-code', 'mtab-out');
+    document.querySelectorAll('.mtab').forEach(b => b.addEventListener('click', () => {
+      setMTab(b.dataset.mtab);
+      if (b.dataset.mtab === 'out') fitStage();
+    }));
+    $('#fab-run').addEventListener('click', runNow);
+    window.addEventListener('resize', () => { fitStage(); });
+    window.addEventListener('orientationchange', () => setTimeout(fitStage, 250));
 
     try {
       const f = parseInt(localStorage.getItem('ptl_font') || '14', 10);
