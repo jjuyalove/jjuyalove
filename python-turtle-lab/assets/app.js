@@ -54,11 +54,14 @@
   }
 
   function sectionText(raw, n) {
-    const idx = raw.search(new RegExp('═+\\s*' + n + '단계'));
-    if (idx < 0) return '';
-    const rest = raw.slice(idx);
-    const nextIdx = rest.slice(1).search(/═+\s*\d단계/);
-    return nextIdx < 0 ? rest : rest.slice(0, nextIdx + 1);
+    const re = /═+\s*(\d+)단계/g;
+    let m, start = -1, end = raw.length;
+    while ((m = re.exec(raw))) {
+      const num = parseInt(m[1], 10);
+      if (start < 0 && num === n) { start = m.index; }
+      else if (start >= 0 && num !== n) { end = m.index; break; }
+    }
+    return start < 0 ? '' : raw.slice(start, end);
   }
 
   function stepOk(tool, step, code) {
@@ -164,7 +167,7 @@
       $$('.step', list).forEach((li, i) => li.addEventListener('click', () => {
         const st = tool.steps[i];
         if (tool.sectioned && st.section) { Editor.scrollToSection(st.section); return; }
-        if (state.lastEval && state.lastEval[i] === false) Editor.focusBlank(i);
+        if (!stepOk(tool, st, Editor.getValue())) Editor.focusBlank(i);
       }));
     }
 
@@ -447,7 +450,7 @@
       Editor.setValue(tool.code);
       Console.clear();
       Runner.resetStage();
-      updateStepMarks([]);
+      updateStepMarks();
       toast('처음 코드로 되돌렸어요', '');
     });
     $('#btn-font-dec').addEventListener('click', () => setFont(-1));
