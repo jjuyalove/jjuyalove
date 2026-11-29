@@ -343,7 +343,7 @@ body.hints .hintbox{display:block}
   .btn{height:32px;font-size:12px;padding:0 9px}
   .btn.icon{width:32px}
   .btn.run{padding:0 13px;font-size:12.5px}
-  .editor-wrap{height:calc(100dvh - 285px);min-height:280px;border-radius:0 0 14px 14px}
+  .editor-wrap{height:calc(100dvh - 300px);min-height:280px;border-radius:0 0 14px 14px}
   .code-area pre,.code-area textarea{
     font-size:13px;padding:10px 10px 62px;
     white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word
@@ -354,6 +354,7 @@ body.hints .hintbox{display:block}
   .editor-foot > span:not(.right):not(#blank-count){display:none}
 
   .out-head{padding:8px 12px}
+  .out-head > span:last-child{display:none}
   .stage-outer{padding:8px}
   .stage-tools{padding:8px 12px 6px}
   .console-head{padding:4px 12px}
